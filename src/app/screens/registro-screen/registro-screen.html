@@ -1,0 +1,291 @@
+<section class="registro-user">
+  <div class="wrapper">
+    <div class="section-left">
+      <div class="header">
+        <img src="/assets/images/logo-marcas.png" class="logo-marca" alt="Carrera Ducati" />
+      </div>
+
+      <div class="content">
+        <picture>
+          <source srcset="/assets/images/login-img-lg.png" media="(min-width: 1024px)">
+          <img src="/assets/images/login-img.png" class="login-img" alt="Imagen registro" />
+        </picture>
+      </div>
+    </div>
+
+    <div class="section-right">
+      <div class="registro-body">
+        <div class="form-registro">
+          <h1 class="title-login">Regístrate</h1>
+
+          <div class="form-grid">
+            <div>
+              <mat-form-field class="inputs-login" appearance="outline">
+                <mat-label>ID de Usuario (8 caracteres)</mat-label>
+                <input
+                  [(ngModel)]="user.id_usuario"
+                  name="id_usuario"
+                  (input)="soloAlfanumerico($event, 'id_usuario', 8)"
+                  type="text"
+                  matInput
+                  placeholder="Crea tu ID"
+                />
+              </mat-form-field>
+              @if (errors['id_usuario']) {
+                <div class="invalid-feedback">{{ errors['id_usuario'] }}</div>
+              }
+            </div>
+
+            <div>
+              <mat-form-field class="inputs-login" appearance="outline">
+                <mat-label>Nombre</mat-label>
+                <input
+                  [(ngModel)]="user.first_name"
+                  name="first_name"
+                  (input)="soloTexto($event, 'first_name')"
+                  type="text"
+                  matInput
+                  placeholder="Ingresa nombre"
+                />
+              </mat-form-field>
+              @if (errors['first_name']) {
+                <div class="invalid-feedback">{{ errors['first_name'] }}</div>
+              }
+            </div>
+
+            <div>
+              <mat-form-field class="inputs-login" appearance="outline">
+                <mat-label>Apellidos</mat-label>
+                <input
+                  [(ngModel)]="user.last_name"
+                  name="last_name"
+                  (input)="soloTexto($event, 'last_name')"
+                  type="text"
+                  matInput
+                  placeholder="Ingresa apellido"
+                />
+              </mat-form-field>
+              @if (errors['last_name']) {
+                <div class="invalid-feedback">{{ errors['last_name'] }}</div>
+              }
+            </div>
+
+            <div>
+              <mat-form-field class="inputs-login" appearance="outline">
+                <mat-label>Correo Electrónico</mat-label>
+                <input
+                  [(ngModel)]="user.email"
+                  name="email"
+                  type="email"
+                  matInput
+                  placeholder="Ingresa correo"
+                />
+              </mat-form-field>
+              @if (errors['email']) {
+                <div class="invalid-feedback">{{ errors['email'] }}</div>
+              }
+            </div>
+
+            <div>
+              <mat-form-field class="inputs-login" appearance="outline">
+                <mat-label>Contraseña</mat-label>
+                <input
+                  [(ngModel)]="user.password"
+                  name="password"
+                  [type]="inputType_1"
+                  matInput
+                  placeholder="Contraseña"
+                />
+                <mat-icon matSuffix class="eye-icon" (click)="showPassword('password')">
+                  {{ hide_1 ? 'visibility_off' : 'visibility' }}
+                </mat-icon>
+              </mat-form-field>
+              @if (errors['password']) {
+                <div class="invalid-feedback">{{ errors['password'] }}</div>
+              }
+            </div>
+
+            <div>
+              <mat-form-field class="inputs-login" appearance="outline">
+                <mat-label>Confirmar Contraseña</mat-label>
+                <input
+                  [(ngModel)]="user.confirmar_password"
+                  name="confirmar_password"
+                  [type]="inputType_confirm"
+                  matInput
+                  placeholder="Repetir contraseña"
+                />
+                <mat-icon matSuffix class="eye-icon" (click)="showPassword('confirm')">
+                  {{ hide_confirm ? 'visibility_off' : 'visibility' }}
+                </mat-icon>
+              </mat-form-field>
+              @if (errors['confirmar_password']) {
+                <div class="invalid-feedback">{{ errors['confirmar_password'] }}</div>
+              }
+            </div>
+
+            <div>
+              <mat-form-field class="inputs-login" appearance="outline">
+                <mat-label>CURP</mat-label>
+                <input
+                  [(ngModel)]="user.curp"
+                  name="curp"
+                  (input)="soloAlfanumericoMayusculas($event, 'curp', 18)"
+                  type="text"
+                  matInput
+                  placeholder="Ingresa CURP"
+                />
+              </mat-form-field>
+              @if (errors['curp']) {
+                <div class="invalid-feedback">{{ errors['curp'] }}</div>
+              }
+            </div>
+
+            <div>
+              <mat-form-field class="inputs-login" appearance="outline">
+                <mat-label>RFC</mat-label>
+                <input
+                  [(ngModel)]="user.rfc"
+                  name="rfc"
+                  (input)="soloAlfanumericoMayusculas($event, 'rfc', 13)"
+                  type="text"
+                  matInput
+                  placeholder="Ingresa RFC"
+                />
+              </mat-form-field>
+              @if (errors['rfc']) {
+                <div class="invalid-feedback">{{ errors['rfc'] }}</div>
+              }
+            </div>
+
+            <div>
+              <mat-form-field class="inputs-login" appearance="outline">
+                <mat-label>Teléfono</mat-label>
+                <input
+                  [(ngModel)]="user.telefono"
+                  name="telefono"
+                  type="text"
+                  mask="(000) 000-0000"
+                  matInput
+                  placeholder="Teléfono"
+                />
+              </mat-form-field>
+              @if (errors['telefono']) {
+                <div class="invalid-feedback">{{ errors['telefono'] }}</div>
+              }
+            </div>
+
+            <div>
+              <mat-form-field class="inputs-login" appearance="outline">
+                <mat-label>Dirección</mat-label>
+                <input
+                  [(ngModel)]="user.direccion"
+                  name="direccion"
+                  type="text"
+                  matInput
+                  placeholder="Dirección"
+                />
+              </mat-form-field>
+              @if (errors['direccion']) {
+                <div class="invalid-feedback">{{ errors['direccion'] }}</div>
+              }
+            </div>
+
+            <div>
+              <mat-form-field appearance="outline" class="inputs-login">
+                <mat-label>Estado</mat-label>
+                <mat-select [(ngModel)]="user.estado" name="estado">
+                  @for (estado of estadosRepublica; track estado) {
+                    <mat-option [value]="estado">{{ estado }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+              @if (errors['estado']) {
+                <div class="invalid-feedback">{{ errors['estado'] }}</div>
+              }
+            </div>
+
+            <div>
+              <mat-form-field class="inputs-login" appearance="outline">
+                <mat-label>Ciudad</mat-label>
+                <input
+                  [(ngModel)]="user.ciudad"
+                  name="ciudad"
+                  (input)="soloTexto($event, 'ciudad')"
+                  type="text"
+                  matInput
+                  placeholder="Ciudad"
+                />
+              </mat-form-field>
+              @if (errors['ciudad']) {
+                <div class="invalid-feedback">{{ errors['ciudad'] }}</div>
+              }
+            </div>
+
+            <div>
+              <mat-form-field appearance="outline" class="inputs-login">
+                <mat-label>Edad</mat-label>
+                <mat-select [(ngModel)]="user.edad" name="edad">
+                  @for (edad of edades; track edad.value) {
+                    <mat-option [value]="edad.value">{{ edad.value }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+              @if (errors['edad']) {
+                <div class="invalid-feedback">{{ errors['edad'] }}</div>
+              }
+            </div>
+
+            <div>
+              <mat-form-field appearance="outline" class="inputs-login">
+                <mat-label>Grado de Estudios</mat-label>
+                <mat-select [(ngModel)]="user.grado_estudios" name="grado_estudios">
+                  @for (grado of gradosEstudio; track grado) {
+                    <mat-option [value]="grado">{{ grado }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+              @if (errors['grado_estudios']) {
+                <div class="invalid-feedback">{{ errors['grado_estudios'] }}</div>
+              }
+            </div>
+          </div>
+
+          <mat-checkbox
+            class="example-margin"
+            [(ngModel)]="user.terminos_condiciones"
+            name="terminos_condiciones"
+          >
+            Acepto los
+            <span class="label-pwd" (click)="terminosCondiciones()" style="cursor: pointer;">
+              Términos y Condiciones
+            </span>
+          </mat-checkbox>
+
+          @if (errors['terminos_condiciones']) {
+            <div class="invalid-feedback">{{ errors['terminos_condiciones'] }}</div>
+          }
+
+          <div class="actions">
+            <button mat-flat-button type="button" class="btn-login" (click)="registrar()">
+              <span class="text-btn">Registrarme</span>
+            </button>
+          </div>
+
+          <hr>
+
+          <div class="bottom-link">
+            <span class="txt-registro">
+              ¿Ya tienes una cuenta?
+              <span class="red" (click)="goLogin()">Inicia sesión</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <img src="/assets/images/liston-img.png" class="liston-img" alt="Listón" />
+  </div>
+</section>
